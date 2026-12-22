@@ -1,32 +1,141 @@
-
 const countries = [
-  ["BR", "🇧🇷 Brasil"], ["EN", "🏴 Inglaterra"], ["ES", "🇪🇸 Espanha"],
-  ["IT", "🇮🇹 Itália"], ["DE", "🇩🇪 Alemanha"], ["FR", "🇫🇷 França"],
-  ["PT", "🇵🇹 Portugal"], ["AR", "🇦🇷 Argentina"], ["NL", "🇳🇱 Holanda"],
-  ["BE", "🇧🇪 Bélgica"], ["SC", "🏴 Escócia"], ["TR", "🇹🇷 Turquia"],
-  ["GR", "🇬🇷 Grécia"], ["MX", "🇲🇽 México"], ["US", "🇺🇸 Estados Unidos"],
-  ["JP", "🇯🇵 Japão"], ["KR", "🇰🇷 Coreia do Sul"], ["SA", "🇸🇦 Arábia Saudita"],
-  ["CO", "🇨🇴 Colômbia"], ["CL", "🇨🇱 Chile"], ["UY", "🇺🇾 Uruguai"],
-  ["PL", "🇵🇱 Polônia"], ["AT", "🇦🇹 Áustria"], ["CH", "🇨🇭 Suíça"],
-  ["SE", "🇸🇪 Suécia"], ["NO", "🇳🇴 Noruega"], ["DK", "🇩🇰 Dinamarca"],
-  ["AU", "🇦🇺 Austrália"], ["EG", "🇪🇬 Egito"], ["MA", "🇲🇦 Marrocos"]
+  ["BR", "🇧🇷 Brasil"],
+  ["EN", "🏴 Inglaterra"],
+  ["ES", "🇪🇸 Espanha"],
+  ["DE", "🇩🇪 Alemanha"],
+  ["IT", "🇮🇹 Itália"],
+  ["FR", "🇫🇷 França"],
+  ["PT", "🇵🇹 Portugal"],
+  ["NL", "🇳🇱 Holanda"],
+  ["AR", "🇦🇷 Argentina"],
+  ["TR", "🇹🇷 Turquia"],
+  ["BE", "🇧🇪 Bélgica"],
+  ["SC", "🏴 Escócia"],
+  ["GR", "🇬🇷 Grécia"],
+  ["MX", "🇲🇽 México"],
+  ["US", "🇺🇸 Estados Unidos"],
+  ["JP", "🇯🇵 Japão"],
+  ["KR", "🇰🇷 Coreia do Sul"],
+  ["SA", "🇸🇦 Arábia Saudita"],
+  ["CO", "🇨🇴 Colômbia"],
+  ["CL", "🇨🇱 Chile"],
+  ["UY", "🇺🇾 Uruguai"],
+  ["PL", "🇵🇱 Polônia"],
+  ["AT", "🇦🇹 Áustria"],
+  ["CH", "🇨🇭 Suíça"],
+  ["SE", "🇸🇪 Suécia"],
+  ["NO", "🇳🇴 Noruega"],
+  ["DK", "🇩🇰 Dinamarca"],
+  ["AU", "🇦🇺 Austrália"],
+  ["EG", "🇪🇬 Egito"],
+  ["MA", "🇲🇦 Marrocos"],
+  ["DZ", "🇩🇿 Argélia"],
+  ["AL", "🇦🇱 Albânia"],
+  ["AD", "🇦🇩 Andorra"],
+  ["AO", "🇦🇴 Angola"],
+  ["AM", "🇦🇲 Armênia"],
+  ["AZ", "🇦🇿 Azerbaijão"],
+  ["BH", "🇧🇭 Bahrein"],
+  ["BY", "🇧🇾 Belarus"],
+  ["BO", "🇧🇴 Bolívia"],
+  ["BA", "🇧🇦 Bósnia e Herzegovina"],
+  ["BW", "🇧🇼 Botsuana"],
+  ["BG", "🇧🇬 Bulgária"],
+  ["CM", "🇨🇲 Camarões"],
+  ["CA", "🇨🇦 Canadá"],
+  ["CN", "🇨🇳 China"],
+  ["CR", "🇨🇷 Costa Rica"],
+  ["CI", "🇨🇮 Costa do Marfim"],
+  ["HR", "🇭🇷 Croácia"],
+  ["CY", "🇨🇾 Chipre"],
+  ["CZ", "🇨🇿 República Tcheca"],
+  ["CD", "🇨🇩 República Democrática do Congo"],
+  ["EC", "🇪🇨 Equador"],
+  ["SV", "🇸🇻 El Salvador"],
+  ["EE", "🇪🇪 Estônia"],
+  ["FI", "🇫🇮 Finlândia"],
+  ["GE", "🇬🇪 Geórgia"],
+  ["GH", "🇬🇭 Gana"],
+  ["GI", "🇬🇮 Gibraltar"],
+  ["GT", "🇬🇹 Guatemala"],
+  ["GN", "🇬🇳 Guiné"],
+  ["HN", "🇭🇳 Honduras"],
+  ["HK", "🇭🇰 Hong Kong"],
+  ["HU", "🇭🇺 Hungria"],
+  ["IS", "🇮🇸 Islândia"],
+  ["IN", "🇮🇳 Índia"],
+  ["ID", "🇮🇩 Indonésia"],
+  ["IR", "🇮🇷 Irã"],
+  ["IQ", "🇮🇶 Iraque"],
+  ["IE", "🇮🇪 Irlanda"],
+  ["IL", "🇮🇱 Israel"],
+  ["KZ", "🇰🇿 Cazaquistão"],
+  ["KE", "🇰🇪 Quênia"],
+  ["XK", "🇽🇰 Kosovo"],
+  ["KW", "🇰🇼 Kuwait"],
+  ["LV", "🇱🇻 Letônia"],
+  ["LI", "🇱🇮 Liechtenstein"],
+  ["LT", "🇱🇹 Lituânia"],
+  ["LU", "🇱🇺 Luxemburgo"],
+  ["MK", "🇲🇰 Macedônia do Norte"],
+  ["MY", "🇲🇾 Malásia"],
+  ["ML", "🇲🇱 Mali"],
+  ["MT", "🇲🇹 Malta"],
+  ["MD", "🇲🇩 Moldávia"],
+  ["ME", "🇲🇪 Montenegro"],
+  ["MM", "🇲🇲 Mianmar"],
+  ["NZ", "🇳🇿 Nova Zelândia"],
+  ["NG", "🇳🇬 Nigéria"],
+  ["NI", "🇬🇧 Irlanda do Norte"],
+  ["PA", "🇵🇦 Panamá"],
+  ["PY", "🇵🇾 Paraguai"],
+  ["PE", "🇵🇪 Peru"],
+  ["PH", "🇵🇭 Filipinas"],
+  ["PG", "🇵🇬 Papua-Nova Guiné"],
+  ["RO", "🇷🇴 Romênia"],
+  ["RU", "🇷🇺 Rússia"],
+  ["SM", "🇸🇲 San Marino"],
+  ["SN", "🇸🇳 Senegal"],
+  ["RS", "🇷🇸 Sérvia"],
+  ["SG", "🇸🇬 Singapura"],
+  ["SK", "🇸🇰 Eslováquia"],
+  ["SI", "🇸🇮 Eslovênia"],
+  ["ZA", "🇿🇦 África do Sul"],
+  ["SB", "🇸🇧 Ilhas Salomão"],
+  ["SD", "🇸🇩 Sudão"],
+  ["PF", "🇵🇫 Taiti"],
+  ["TJ", "🇹🇯 Tajiquistão"],
+  ["TZ", "🇹🇿 Tanzânia"],
+  ["TH", "🇹🇭 Tailândia"],
+  ["TN", "🇹🇳 Tunísia"],
+  ["AE", "🇦🇪 Emirados Árabes Unidos"],
+  ["UG", "🇺🇬 Uganda"],
+  ["UA", "🇺🇦 Ucrânia"],
+  ["UZ", "🇺🇿 Uzbequistão"],
+  ["VE", "🇻🇪 Venezuela"],
+  ["VN", "🇻🇳 Vietnã"],
+  ["WA", "🏴 País de Gales"],
+  ["ZM", "🇿🇲 Zâmbia"]
 ];
 
 const states = [
-  ["AC","Acre"],["AP","Amapá"],["AM","Amazonas"],["PA","Pará"],
-  ["RO","Rondônia"],["RR","Roraima"],["TO","Tocantins"],
-  ["AL","Alagoas"],["BA","Bahia"],["CE","Ceará"],["MA","Maranhão"],
-  ["PB","Paraíba"],["PE","Pernambuco"],["PI","Piauí"],
-  ["RN","Rio Grande do Norte"],["SE","Sergipe"],
-  ["GO","Goiás"],["MT","Mato Grosso"],["MS","Mato Grosso do Sul"],
-  ["DF","Distrito Federal"],["ES","Espírito Santo"],["MG","Minas Gerais"],
-  ["RJ","Rio de Janeiro"],["SP","São Paulo"],["PR","Paraná"],
-  ["RS","Rio Grande do Sul"],["SC","Santa Catarina"]
+  ["AC", "Acre"], ["AP", "Amapá"], ["AM", "Amazonas"],
+  ["PA", "Pará"], ["RO", "Rondônia"], ["RR", "Roraima"],
+  ["TO", "Tocantins"], ["AL", "Alagoas"], ["BA", "Bahia"],
+  ["CE", "Ceará"], ["MA", "Maranhão"], ["PB", "Paraíba"],
+  ["PE", "Pernambuco"], ["PI", "Piauí"], ["RN", "Rio Grande do Norte"],
+  ["SE", "Sergipe"], ["GO", "Goiás"], ["MT", "Mato Grosso"],
+  ["MS", "Mato Grosso do Sul"], ["DF", "Distrito Federal"],
+  ["ES", "Espírito Santo"], ["MG", "Minas Gerais"],
+  ["RJ", "Rio de Janeiro"], ["SP", "São Paulo"],
+  ["PR", "Paraná"], ["RS", "Rio Grande do Sul"],
+  ["SC", "Santa Catarina"]
 ];
 
 const formations = [
-  "4-4-2", "4-3-3", "3-4-3", "3-5-2", "4-5-1", "4-2-3-1",
-  "5-3-2", "5-4-1", "6-3-1", "4-2-4", "5-2-3", "3-2-4-1"
+  "4-4-2", "4-3-3", "3-4-3", "3-5-2", "4-5-1",
+  "4-2-3-1", "5-3-2", "5-4-1", "6-3-1",
+  "4-2-4", "5-2-3", "3-2-4-1"
 ];
 
 const mentalities = [
@@ -129,7 +238,9 @@ const attributes = [
     name: "Reconstrução Total",
     types: ["reconstrucao", "jovens"],
     difficulty: ["dificil", "insano"],
-    def: "Até 50", mid: "Até 50", att: "Até 50",
+    def: "Até 50",
+    mid: "Até 50",
+    att: "Até 50",
     note: "Elenco extremamente limitado. Evolução paciente será fundamental.",
     bux: false
   },
@@ -137,7 +248,9 @@ const attributes = [
     name: "Clube Modesto",
     types: ["reconstrucao"],
     difficulty: ["medio", "dificil"],
-    def: "Até 58", mid: "Até 58", att: "Até 58",
+    def: "Até 58",
+    mid: "Até 58",
+    att: "Até 58",
     note: "Uma equipe modesta que precisa crescer com planejamento.",
     bux: false
   },
@@ -145,7 +258,9 @@ const attributes = [
     name: "Clube Equilibrado",
     types: ["conquista", "combinado"],
     difficulty: ["facil", "medio"],
-    def: "Até 65", mid: "Até 65", att: "Até 65",
+    def: "Até 65",
+    mid: "Até 65",
+    att: "Até 65",
     note: "Equipe equilibrada, com margem para crescer.",
     bux: false
   },
@@ -153,7 +268,9 @@ const attributes = [
     name: "Muralha de Ferro",
     types: ["defensivo"],
     difficulty: ["medio", "dificil"],
-    def: "Acima de 70", mid: "Até 65", att: "Até 60",
+    def: "Acima de 70",
+    mid: "Até 65",
+    att: "Até 60",
     note: "Defesa sólida, mas o setor ofensivo precisa de atenção.",
     bux: true
   },
@@ -161,7 +278,9 @@ const attributes = [
     name: "Esquadrão Ofensivo",
     types: ["ofensivo"],
     difficulty: ["medio"],
-    def: "Até 60", mid: "Acima de 65", att: "Acima de 70",
+    def: "Até 60",
+    mid: "Acima de 65",
+    att: "Acima de 70",
     note: "Um ataque poderoso com uma defesa que precisa de ajustes.",
     bux: true
   },
@@ -169,7 +288,9 @@ const attributes = [
     name: "Ataque Imparável",
     types: ["ofensivo"],
     difficulty: ["facil", "medio"],
-    def: "Abaixo de 65", mid: "Abaixo de 70", att: "Acima de 75",
+    def: "Abaixo de 65",
+    mid: "Abaixo de 70",
+    att: "Acima de 75",
     note: "Estrelas na frente carregando um sistema defensivo vulnerável.",
     bux: true
   },
@@ -177,7 +298,9 @@ const attributes = [
     name: "Engenharia no Meio",
     types: ["tatico"],
     difficulty: ["medio"],
-    def: "Até 62", mid: "Acima de 68", att: "Até 62",
+    def: "Até 62",
+    mid: "Acima de 68",
+    att: "Até 62",
     note: "Controle do meio-campo, mas falta poder de fogo e solidez defensiva.",
     bux: false
   },
@@ -185,41 +308,268 @@ const attributes = [
     name: "Gigante Adormecido",
     types: ["conquista"],
     difficulty: ["facil", "medio"],
-    def: "Entre 65 e 72", mid: "Entre 65 e 72", att: "Entre 65 e 72",
+    def: "Entre 65 e 72",
+    mid: "Entre 65 e 72",
+    att: "Entre 65 e 72",
     note: "Clube tradicional que busca recuperar seu protagonismo.",
     bux: true
   }
 ];
 
+/*
+ * Lista manual de clubes conhecidos dos dez países escolhidos.
+ * A seleção reúne equipes tradicionais e clubes conhecidos de diferentes
+ * níveis do futebol nacional. A divisão de cada equipe pode mudar conforme
+ * a temporada e a versão do Data Pack instalada.
+ */
+const clubs = [
+  { name: "Flamengo", country: "BR" },
+  { name: "Palmeiras", country: "BR" },
+  { name: "Corinthians", country: "BR" },
+  { name: "São Paulo", country: "BR" },
+  { name: "Santos", country: "BR" },
+  { name: "Grêmio", country: "BR" },
+  { name: "Internacional", country: "BR" },
+  { name: "Cruzeiro", country: "BR" },
+  { name: "Atlético Mineiro", country: "BR" },
+  { name: "Botafogo", country: "BR" },
+  { name: "Vasco da Gama", country: "BR" },
+  { name: "Fluminense", country: "BR" },
+  { name: "Bahia", country: "BR" },
+  { name: "Athletico Paranaense", country: "BR" },
+  { name: "Coritiba", country: "BR" },
+  { name: "Sport", country: "BR" },
+  { name: "Ceará", country: "BR" },
+  { name: "Goiás", country: "BR" },
+  { name: "Vitória", country: "BR" },
+  { name: "América Mineiro", country: "BR" },
+
+  { name: "Manchester City", country: "EN" },
+  { name: "Manchester United", country: "EN" },
+  { name: "Liverpool", country: "EN" },
+  { name: "Arsenal", country: "EN" },
+  { name: "Chelsea", country: "EN" },
+  { name: "Tottenham", country: "EN" },
+  { name: "Newcastle United", country: "EN" },
+  { name: "Aston Villa", country: "EN" },
+  { name: "Everton", country: "EN" },
+  { name: "West Ham", country: "EN" },
+  { name: "Leicester City", country: "EN" },
+  { name: "Leeds United", country: "EN" },
+  { name: "Southampton", country: "EN" },
+  { name: "Norwich City", country: "EN" },
+  { name: "Middlesbrough", country: "EN" },
+  { name: "West Bromwich", country: "EN" },
+  { name: "Coventry City", country: "EN" },
+
+  { name: "Real Madrid", country: "ES" },
+  { name: "Barcelona", country: "ES" },
+  { name: "Atlético de Madrid", country: "ES" },
+  { name: "Sevilla", country: "ES" },
+  { name: "Valencia", country: "ES" },
+  { name: "Villarreal", country: "ES" },
+  { name: "Athletic Bilbao", country: "ES" },
+  { name: "Real Sociedad", country: "ES" },
+  { name: "Real Betis", country: "ES" },
+  { name: "Espanyol", country: "ES" },
+  { name: "Girona", country: "ES" },
+  { name: "Deportivo La Coruña", country: "ES" },
+  { name: "Real Zaragoza", country: "ES" },
+  { name: "Levante", country: "ES" },
+
+  { name: "Bayern de Munique", country: "DE" },
+  { name: "Borussia Dortmund", country: "DE" },
+  { name: "Bayer Leverkusen", country: "DE" },
+  { name: "RB Leipzig", country: "DE" },
+  { name: "Stuttgart", country: "DE" },
+  { name: "Eintracht Frankfurt", country: "DE" },
+  { name: "Schalke 04", country: "DE" },
+  { name: "Hamburgo", country: "DE" },
+  { name: "Hertha Berlim", country: "DE" },
+  { name: "Hannover 96", country: "DE" },
+  { name: "Werder Bremen", country: "DE" },
+  { name: "Borussia Mönchengladbach", country: "DE" },
+
+  { name: "Inter de Milão", country: "IT" },
+  { name: "Milan", country: "IT" },
+  { name: "Juventus", country: "IT" },
+  { name: "Napoli", country: "IT" },
+  { name: "Roma", country: "IT" },
+  { name: "Lazio", country: "IT" },
+  { name: "Atalanta", country: "IT" },
+  { name: "Fiorentina", country: "IT" },
+  { name: "Torino", country: "IT" },
+  { name: "Sampdoria", country: "IT" },
+  { name: "Palermo", country: "IT" },
+  { name: "Parma", country: "IT" },
+  { name: "Genoa", country: "IT" },
+  { name: "Bologna", country: "IT" },
+
+  { name: "Paris Saint-Germain", country: "FR" },
+  { name: "Olympique de Marseille", country: "FR" },
+  { name: "Olympique Lyonnais", country: "FR" },
+  { name: "Monaco", country: "FR" },
+  { name: "Lille", country: "FR" },
+  { name: "Rennes", country: "FR" },
+  { name: "Nice", country: "FR" },
+  { name: "Bordeaux", country: "FR" },
+  { name: "Saint-Étienne", country: "FR" },
+  { name: "Nantes", country: "FR" },
+  { name: "Lens", country: "FR" },
+  { name: "Montpellier", country: "FR" },
+
+  { name: "Benfica", country: "PT" },
+  { name: "Porto", country: "PT" },
+  { name: "Sporting CP", country: "PT" },
+  { name: "Braga", country: "PT" },
+  { name: "Vitória de Guimarães", country: "PT" },
+  { name: "Boavista", country: "PT" },
+  { name: "Académica", country: "PT" },
+  { name: "Marítimo", country: "PT" },
+  { name: "Belenenses", country: "PT" },
+
+  { name: "Ajax", country: "NL" },
+  { name: "PSV Eindhoven", country: "NL" },
+  { name: "Feyenoord", country: "NL" },
+  { name: "AZ Alkmaar", country: "NL" },
+  { name: "Twente", country: "NL" },
+  { name: "Utrecht", country: "NL" },
+  { name: "Heerenveen", country: "NL" },
+  { name: "Groningen", country: "NL" },
+  { name: "Vitesse", country: "NL" },
+
+  { name: "Boca Juniors", country: "AR" },
+  { name: "River Plate", country: "AR" },
+  { name: "Racing Club", country: "AR" },
+  { name: "Independiente", country: "AR" },
+  { name: "San Lorenzo", country: "AR" },
+  { name: "Estudiantes", country: "AR" },
+  { name: "Vélez Sarsfield", country: "AR" },
+  { name: "Rosario Central", country: "AR" },
+  { name: "Newell's Old Boys", country: "AR" },
+  { name: "Lanús", country: "AR" },
+
+  { name: "Galatasaray", country: "TR" },
+  { name: "Fenerbahçe", country: "TR" },
+  { name: "Beşiktaş", country: "TR" },
+  { name: "Trabzonspor", country: "TR" },
+  { name: "Başakşehir", country: "TR" },
+  { name: "Bursaspor", country: "TR" },
+  { name: "Sivasspor", country: "TR" },
+  { name: "Göztepe", country: "TR" },
+  { name: "Samsunspor", country: "TR" }
+];
+
 const specialRules = [
-  { id: "age30", type: "jovens", text: "Não contratar jogadores com mais de 30 anos." },
-  { id: "under23", type: "jovens", text: "Contratar apenas jogadores com 23 anos ou menos." },
-  { id: "academy", type: "jovens", text: "Promover pelo menos dois jovens da base por temporada." },
-  { id: "academyOnly", type: "jovens", text: "A partir da terceira temporada, priorizar jogadores revelados pela base." },
-  { id: "nationality", type: "mercado", text: "Não contratar jogadores estrangeiros durante toda a carreira." },
-  { id: "keepBest", type: "gestao", text: "Não vender os três jogadores de maior overall na primeira temporada." },
-  { id: "sellStar", type: "gestao", text: "Vender um dos seus melhores jogadores ao receber proposta de clube superior." },
-  { id: "noFree", type: "mercado", text: "Não contratar jogadores sem contrato." },
-  { id: "noLoans", type: "mercado", text: "Não utilizar jogadores por empréstimo." },
-  { id: "stay", type: "carreira", text: "Permanecer no mesmo clube por no mínimo três temporadas." },
-  { id: "biggerClub", type: "carreira", text: "Aceitar a primeira proposta oficial de um clube de nível superior." },
-  { id: "overall", type: "mercado", text: "Nunca contratar um jogador com overall maior que seu melhor atleta atual." },
-  { id: "transferBan", type: "mercado", text: "Não contratar nenhum jogador durante a primeira temporada." },
-  { id: "balance", type: "financeiro", text: "Encerrar todas as janelas de transferência com saldo positivo." },
-  { id: "squad", type: "gestao", text: "Manter um elenco com no máximo 22 jogadores." }
+  { id: "age30", text: "Não contratar jogadores com mais de 30 anos." },
+  { id: "under23", text: "Contratar apenas jogadores com 23 anos ou menos." },
+  { id: "academy", text: "Promover pelo menos dois jovens da base por temporada." },
+  { id: "academyOnly", text: "A partir da terceira temporada, priorizar jogadores revelados pela base." },
+  { id: "nationality", text: "Não contratar jogadores estrangeiros durante toda a carreira." },
+  { id: "keepBest", text: "Não vender os três jogadores de maior overall na primeira temporada." },
+  { id: "sellStar", text: "Vender um dos seus melhores jogadores ao receber proposta de clube superior." },
+  { id: "noFree", text: "Não contratar jogadores sem contrato." },
+  { id: "noLoans", text: "Não utilizar jogadores por empréstimo." },
+  { id: "stay", text: "Permanecer no mesmo clube por no mínimo três temporadas." },
+  { id: "biggerClub", text: "Aceitar a primeira proposta oficial de um clube de nível superior." },
+  { id: "overall", text: "Nunca contratar um jogador com overall maior que seu melhor atleta atual." },
+  { id: "transferBan", text: "Não contratar nenhum jogador durante a primeira temporada." },
+  { id: "balance", text: "Encerrar todas as janelas de transferência com saldo positivo." },
+  { id: "squad", text: "Manter um elenco com no máximo 22 jogadores." },
+
+  { id: "domesticOnly", text: "Contratar somente jogadores que atuem no mesmo país do seu clube." },
+  { id: "maxThree", text: "Realizar no máximo três contratações por temporada." },
+  { id: "oneWindow", text: "Contratar no máximo um jogador por janela de transferências." },
+  { id: "sell32", text: "Negociar pelo menos um jogador acima de 32 anos ao fim de cada temporada." },
+  { id: "captain", text: "Manter o mesmo capitão durante toda a temporada." },
+  { id: "youngStarter", text: "Ter pelo menos um jogador com 21 anos ou menos entre os titulares." },
+  { id: "nationalStarters", text: "Escalar pelo menos cinco jogadores nacionais entre os titulares." },
+  { id: "rival", text: "Não contratar jogadores que estejam em clubes rivais diretos." },
+  { id: "noRepeat", text: "Não contratar dois jogadores da mesma posição na mesma janela." },
+  { id: "rotation", text: "Dar oportunidade a pelo menos 16 jogadores diferentes durante a temporada." }
 ];
 
 const objectives = [
-  { text: "Conquistar o campeonato nacional da primeira divisão em até cinco temporadas.", difficulty: ["medio", "dificil"] },
-  { text: "Levar um clube de divisão inferior até a elite nacional e garantir sua permanência.", difficulty: ["facil", "medio"] },
-  { text: "Conquistar a Copa Nacional com um clube fora do grupo dos favoritos.", difficulty: ["facil", "medio"] },
-  { text: "Classificar o clube para a principal competição continental.", difficulty: ["facil", "medio"] },
-  { text: "Conquistar o título da principal competição continental.", difficulty: ["dificil", "insano"] },
-  { text: "Conquistar dois títulos nacionais consecutivos.", difficulty: ["medio", "dificil"] },
-  { text: "Conquistar um título relevante utilizando a maioria de jogadores da base entre os titulares.", difficulty: ["dificil", "insano"] },
-  { text: "Conquistar títulos em duas divisões diferentes com o mesmo clube.", difficulty: ["medio", "dificil"] },
-  { text: "Vencer Liga Nacional, Copa Nacional e Copa Continental na mesma temporada.", difficulty: ["insano"] },
-  { text: "Conquistar um campeonato nacional de forma invicta ou com no máximo uma derrota.", difficulty: ["insano"] }
+  {
+    text: "Conquistar o campeonato nacional da primeira divisão em até cinco temporadas.",
+    difficulty: ["medio", "dificil"]
+  },
+  {
+    text: "Levar um clube de divisão inferior até a elite nacional e garantir sua permanência.",
+    difficulty: ["facil", "medio"]
+  },
+  {
+    text: "Conquistar a Copa Nacional com um clube fora do grupo dos favoritos.",
+    difficulty: ["facil", "medio"]
+  },
+  {
+    text: "Classificar o clube para a principal competição continental.",
+    difficulty: ["facil", "medio"]
+  },
+  {
+    text: "Conquistar o título da principal competição continental.",
+    difficulty: ["dificil", "insano"]
+  },
+  {
+    text: "Conquistar dois títulos nacionais consecutivos.",
+    difficulty: ["medio", "dificil"]
+  },
+  {
+    text: "Conquistar um título relevante utilizando a maioria de jogadores da base entre os titulares.",
+    difficulty: ["dificil", "insano"]
+  },
+  {
+    text: "Conquistar títulos em duas divisões diferentes com o mesmo clube.",
+    difficulty: ["medio", "dificil"]
+  },
+  {
+    text: "Vencer Liga Nacional, Copa Nacional e Copa Continental na mesma temporada.",
+    difficulty: ["insano"]
+  },
+  {
+    text: "Conquistar um campeonato nacional de forma invicta ou com no máximo uma derrota.",
+    difficulty: ["insano"]
+  },
+  {
+    text: "Conquistar a primeira divisão nacional utilizando somente jogadores com até 25 anos como titulares.",
+    difficulty: ["dificil", "insano"]
+  },
+  {
+    text: "Levar um clube recém-promovido a uma vaga em competição continental.",
+    difficulty: ["medio", "dificil"]
+  },
+  {
+    text: "Conquistar três títulos nacionais com o mesmo clube.",
+    difficulty: ["dificil", "insano"]
+  },
+  {
+    text: "Vencer uma copa nacional sem perder nenhuma partida durante a campanha.",
+    difficulty: ["medio", "dificil"]
+  },
+  {
+    text: "Transformar o pior ataque da liga em um dos três melhores da competição.",
+    difficulty: ["facil", "medio"]
+  },
+  {
+    text: "Terminar uma temporada entre os quatro primeiros colocados do campeonato nacional.",
+    difficulty: ["facil", "medio"]
+  },
+  {
+    text: "Conquistar um título nacional depois de começar a temporada fora do grupo dos favoritos.",
+    difficulty: ["medio", "dificil"]
+  },
+  {
+    text: "Vencer um campeonato nacional utilizando pelo menos oito jogadores diferentes como titulares ao longo da temporada.",
+    difficulty: ["medio", "dificil"]
+  },
+  {
+    text: "Conquistar um título continental com um clube que nunca venceu essa competição.",
+    difficulty: ["dificil", "insano"]
+  },
+  {
+    text: "Construir uma sequência de dez partidas oficiais sem derrota.",
+    difficulty: ["facil", "medio"]
+  }
 ];
 
 let currentChallenge = null;
@@ -230,7 +580,14 @@ function randomItem(array) {
 }
 
 function shuffle(array) {
-  return [...array].sort(() => Math.random() - 0.5);
+  const copy = [...array];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
 }
 
 function fillSelect(id, items) {
@@ -286,30 +643,95 @@ function getFilters() {
   };
 }
 
+function getCountryByCode(code) {
+  return countries.find(item => item[0] === code) || null;
+}
+
+function getCompatibleClubs(countryCode) {
+  if (countryCode === "aleatorio") {
+    return clubs;
+  }
+
+  return clubs.filter(club => club.country === countryCode);
+}
+
+function getSelectedRules(quantity) {
+  const selectedRules = [];
+  const rulePool = shuffle(specialRules);
+
+  const conflicts = {
+    age30: ["under23"],
+    under23: ["age30"],
+    stay: ["biggerClub"],
+    biggerClub: ["stay"],
+    keepBest: ["sellStar"],
+    sellStar: ["keepBest"],
+    transferBan: ["noFree"],
+    noFree: ["transferBan"],
+    maxThree: ["oneWindow"],
+    oneWindow: ["maxThree"]
+  };
+
+  for (const rule of rulePool) {
+    if (selectedRules.length >= quantity) {
+      break;
+    }
+
+    const hasConflict = selectedRules.some(selected => {
+      return (conflicts[selected.id] || []).includes(rule.id);
+    });
+
+    if (hasConflict) {
+      continue;
+    }
+
+    selectedRules.push(rule);
+  }
+
+  return selectedRules;
+}
+
 function generateChallenge() {
   const filters = getFilters();
 
   let type = filters.type;
 
+  if (type === "clube" && !filters.allowBux) {
+    showToast("Ative a opção Bux para liberar desafios com clubes específicos.");
+    return;
+  }
+
   if (filters.state !== "aleatorio" && type === "aleatorio") {
     type = "estado";
   }
 
-  if (filters.country !== "aleatorio" && filters.country !== "BR" && type === "aleatorio") {
+  if (
+    filters.country !== "aleatorio" &&
+    filters.country !== "BR" &&
+    type === "aleatorio"
+  ) {
     type = "reconstrucao";
   }
 
   if (type === "aleatorio") {
     const possibleTypes = [
-      "reconstrucao", "conquista", "jovens",
-      "defensivo", "ofensivo", "tatico", "combinado"
+      "reconstrucao",
+      "conquista",
+      "jovens",
+      "defensivo",
+      "ofensivo",
+      "tatico",
+      "combinado"
     ];
 
-    if (filters.allowBux) possibleTypes.push("cor");
+    if (filters.allowBux) {
+      possibleTypes.push("cor", "clube");
+    }
+
     type = randomItem(possibleTypes);
   }
 
-  if (type === "cor" && !filters.allowBux) {
+  if ((type === "cor" || type === "clube") && !filters.allowBux) {
     showToast("Ative a opção Bux para liberar esse desafio.");
     return;
   }
@@ -320,24 +742,43 @@ function generateChallenge() {
 
   let country = null;
   let state = null;
+  let selectedClub = null;
 
-  if (type === "estado" || filters.state !== "aleatorio") {
+  if (type === "clube") {
+    const compatibleClubs = getCompatibleClubs(filters.country);
+
+    if (!compatibleClubs.length) {
+      showToast("Não há clubes cadastrados para esse país na lista de desafios específicos. Escolha um dos dez países principais.");
+      return;
+    }
+
+    selectedClub = randomItem(compatibleClubs);
+    country = getCountryByCode(selectedClub.country);
+  } else if (type === "estado" || filters.state !== "aleatorio") {
     state = filters.state === "aleatorio"
       ? randomItem(states)
       : states.find(item => item[0] === filters.state);
 
-    country = countries.find(item => item[0] === "BR");
+    country = getCountryByCode("BR");
   } else if (filters.country !== "aleatorio") {
-    country = countries.find(item => item[0] === filters.country);
+    country = getCountryByCode(filters.country);
   } else {
     country = randomItem(countries);
   }
 
-  const templatePool = templates.filter(item =>
-    item.type === type || type === "combinado"
-  );
+  const templatePool = templates.filter(item => {
+    return item.type === type || type === "combinado";
+  });
 
-  const template = randomItem(templatePool.length ? templatePool : templates);
+  let template = randomItem(templatePool.length ? templatePool : templates);
+
+  if (type === "clube") {
+    template = {
+      name: "Assuma o " + selectedClub.name,
+      type: "clube",
+      description: "Você recebeu a missão de comandar o " + selectedClub.name + ". Assuma o clube, construa uma equipe competitiva e leve essa camisa a grandes conquistas."
+    };
+  }
 
   const attributePool = attributes.filter(item => {
     const matchesType = item.types.includes(type) || type === "combinado";
@@ -347,52 +788,39 @@ function generateChallenge() {
     return matchesType && matchesDifficulty && matchesBux;
   });
 
-  const fallbackAttributes = attributes.filter(item =>
-    item.difficulty.includes(difficulty) && (filters.allowBux || !item.bux)
-  );
+  const fallbackAttributes = attributes.filter(item => {
+    return item.difficulty.includes(difficulty) && (filters.allowBux || !item.bux);
+  });
 
-  const attribute = randomItem(
-    attributePool.length ? attributePool :
-    fallbackAttributes.length ? fallbackAttributes :
-    attributes.filter(item => !item.bux)
-  );
+  const availableAttributes = attributePool.length
+    ? attributePool
+    : fallbackAttributes.length
+      ? fallbackAttributes
+      : attributes.filter(item => !item.bux);
 
-  let formation = filters.formation === "aleatorio"
+  const attribute = type === "clube" ? null : randomItem(availableAttributes);
+
+  const formation = filters.formation === "aleatorio"
     ? randomItem(formations)
     : filters.formation;
 
-  let mentality = filters.mentality === "aleatorio"
+  const mentality = filters.mentality === "aleatorio"
     ? randomItem(mentalities)
     : mentalities.find(item => item.id === filters.mentality);
 
-  let pressure = filters.pressure === "aleatorio"
+  const pressure = filters.pressure === "aleatorio"
     ? randomItem(pressures)
     : pressures.find(item => item.id === filters.pressure);
 
-  const rulePool = shuffle(specialRules);
-  const selectedRules = [];
+  const selectedRules = getSelectedRules(filters.rulesCount);
 
-  for (const rule of rulePool) {
-    if (selectedRules.length >= filters.rulesCount) break;
-
-    if (selectedRules.some(item => item.id === "age30" && rule.id === "under23")) continue;
-    if (selectedRules.some(item => item.id === "under23" && rule.id === "age30")) continue;
-    if (selectedRules.some(item => item.id === "stay" && rule.id === "biggerClub")) continue;
-    if (selectedRules.some(item => item.id === "biggerClub" && rule.id === "stay")) continue;
-    if (selectedRules.some(item => item.id === "keepBest" && rule.id === "sellStar")) continue;
-    if (selectedRules.some(item => item.id === "sellStar" && rule.id === "keepBest")) continue;
-    if (selectedRules.some(item => item.id === "transferBan" && rule.id === "noFree")) continue;
-
-    selectedRules.push(rule);
-  }
-
-  const objectivePool = objectives.filter(item =>
-    item.difficulty.includes(difficulty)
-  );
+  const objectivePool = objectives.filter(item => {
+    return item.difficulty.includes(difficulty);
+  });
 
   const objective = randomItem(objectivePool.length ? objectivePool : objectives);
 
-  const buxRequired = type === "cor" || attribute.bux;
+  const buxRequired = type === "cor" || type === "clube" || Boolean(attribute && attribute.bux);
 
   currentChallenge = {
     id: Date.now(),
@@ -402,6 +830,7 @@ function generateChallenge() {
     difficulty,
     country,
     state,
+    club: selectedClub,
     formation,
     mentality: mentality.name,
     pressure: pressure.name,
@@ -438,15 +867,26 @@ function renderChallenge(challenge) {
 
   document.getElementById("challengeLocation").textContent = "📍 " + locationText;
 
-  document.getElementById("attrDef").textContent = challenge.attribute.def;
-  document.getElementById("attrMid").textContent = challenge.attribute.mid;
-  document.getElementById("attrAtt").textContent = challenge.attribute.att;
-  document.getElementById("attributeNote").textContent = challenge.attribute.note;
+  const attributesBox = document.getElementById("attributesBox");
+  const clubBox = document.getElementById("clubBox");
+
+  if (challenge.club) {
+    attributesBox.classList.add("hidden");
+    clubBox.classList.remove("hidden");
+    document.getElementById("clubResult").textContent = challenge.club.name;
+  } else {
+    attributesBox.classList.remove("hidden");
+    clubBox.classList.add("hidden");
+
+    document.getElementById("attrDef").textContent = challenge.attribute.def;
+    document.getElementById("attrMid").textContent = challenge.attribute.mid;
+    document.getElementById("attrAtt").textContent = challenge.attribute.att;
+    document.getElementById("attributeNote").textContent = challenge.attribute.note;
+  }
 
   document.getElementById("formationResult").textContent = challenge.formation;
   document.getElementById("mentalityResult").textContent = challenge.mentality;
   document.getElementById("pressureResult").textContent = challenge.pressure;
-
   document.getElementById("objectiveResult").textContent = challenge.objective.text;
 
   const rulesList = document.getElementById("rulesResult");
@@ -469,7 +909,22 @@ function renderChallenge(challenge) {
 function challengeToText(challenge) {
   const location = challenge.state
     ? "Brasil - " + challenge.state[1]
-    : challenge.country ? challenge.country[1] : "Aleatório";
+    : challenge.country
+      ? challenge.country[1]
+      : "Aleatório";
+
+  let teamInfo = "";
+
+  if (challenge.club) {
+    teamInfo = "CLUBE DEFINIDO\n" + challenge.club.name;
+  } else if (challenge.attribute) {
+    teamInfo = `INICIE EM UM TIME DE ATÉ:
+Defesa: ${challenge.attribute.def}
+Meio-campo: ${challenge.attribute.mid}
+Ataque: ${challenge.attribute.att}
+
+Observação: ${challenge.attribute.note}`;
+  }
 
   return `⚽ WSC CAREER GENERATOR
 
@@ -480,10 +935,7 @@ ${challenge.description}
 
 Local: ${location}
 
-PERFIL DO ELENCO
-Defesa: ${challenge.attribute.def}
-Meio-campo: ${challenge.attribute.mid}
-Ataque: ${challenge.attribute.att}
+${teamInfo}
 
 Formação: ${challenge.formation}
 Mentalidade: ${challenge.mentality}
@@ -495,11 +947,13 @@ ${challenge.objective.text}
 REGRAS
 ${challenge.rules.map((rule, index) => `${index + 1}. ${rule.text}`).join("\n")}
 
-Pode exigir Bux: ${challenge.buxRequired ? "Sim" : "Não"}`;
+Pode envolver Bux: ${challenge.buxRequired ? "Sim" : "Não"}`;
 }
 
 async function copyChallenge() {
-  if (!currentChallenge) return;
+  if (!currentChallenge) {
+    return;
+  }
 
   try {
     await navigator.clipboard.writeText(challengeToText(currentChallenge));
@@ -512,7 +966,7 @@ async function copyChallenge() {
 function getSavedCareers() {
   try {
     return JSON.parse(localStorage.getItem("wscCareers")) || [];
-  } catch {
+  } catch (error) {
     return [];
   }
 }
@@ -523,13 +977,15 @@ function saveCareers(careers) {
 }
 
 function saveChallenge() {
-  if (!currentChallenge) return;
+  if (!currentChallenge) {
+    return;
+  }
 
   const careers = getSavedCareers();
 
-  const alreadySaved = careers.some(item =>
-    item.id === currentChallenge.id
-  );
+  const alreadySaved = careers.some(item => {
+    return item.id === currentChallenge.id;
+  });
 
   if (alreadySaved) {
     showToast("Esse desafio já está salvo.");
@@ -556,8 +1012,10 @@ function renderCareers() {
   const list = document.getElementById("careersList");
 
   document.getElementById("statTotal").textContent = careers.length;
+
   document.getElementById("statProgress").textContent =
     careers.filter(item => item.status === "Em andamento").length;
+
   document.getElementById("statCompleted").textContent =
     careers.filter(item => item.status === "Concluída").length;
 
@@ -599,12 +1057,14 @@ function renderCareers() {
       status.appendChild(option);
     });
 
-    status.value = career.status;
+    status.value = career.status || "Não iniciada";
 
     status.addEventListener("change", () => {
-      const updated = getSavedCareers().map(item =>
-        item.id === career.id ? { ...item, status: status.value } : item
-      );
+      const updated = getSavedCareers().map(item => {
+        return item.id === career.id
+          ? { ...item, status: status.value }
+          : item;
+      });
 
       saveCareers(updated);
       renderCareers();
@@ -615,11 +1075,12 @@ function renderCareers() {
     const copyButton = document.createElement("button");
     copyButton.className = "copy-career-btn";
     copyButton.textContent = "▣ Copiar";
+
     copyButton.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(challengeToText(career));
         showToast("Carreira copiada!");
-      } catch {
+      } catch (error) {
         showToast("Não foi possível copiar.");
       }
     });
@@ -627,8 +1088,11 @@ function renderCareers() {
     const deleteButton = document.createElement("button");
     deleteButton.className = "delete-btn";
     deleteButton.textContent = "Excluir";
+
     deleteButton.addEventListener("click", () => {
-      if (!confirm("Tem certeza que deseja excluir esta carreira?")) return;
+      if (!confirm("Tem certeza que deseja excluir esta carreira?")) {
+        return;
+      }
 
       saveCareers(getSavedCareers().filter(item => item.id !== career.id));
       renderCareers();
@@ -660,7 +1124,9 @@ function showPage(page) {
   navGenerator.classList.toggle("active", showingGenerator);
   navCareers.classList.toggle("active", !showingGenerator);
 
-  if (!showingGenerator) renderCareers();
+  if (!showingGenerator) {
+    renderCareers();
+  }
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
