@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05080d">
+  <meta name="description" content="Gere desafios personalizados para suas carreiras no World Soccer Champs.">
+  <title>WSC Career Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="brand" onclick="showPage('generator'); return false;">
+      <span class="brand-icon">W</span>
+      <span>WSC <strong>CAREER</strong></span>
+    </a>
+
+    <nav>
+      <button class="nav-btn active" id="navGenerator" onclick="showPage('generator')">Gerador</button>
+      <button class="nav-btn" id="navCareers" onclick="showPage('careers')">Minhas carreiras <span id="careerCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="generatorPage">
+
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="pulse"></span> SEU PRÓXIMO DESAFIO COMEÇA AQUI</div>
+          <h1>QUAL SERÁ A SUA<br><span>PRÓXIMA CARREIRA?</span></h1>
+          <p>Crie desafios únicos para o World Soccer Champs. Novas regras, novas táticas e objetivos para transformar sua carreira.</p>
+          <div class="hero-tags">
+            <span>⚽ Desafios personalizados</span>
+            <span>🎯 Objetivos únicos</span>
+            <span>🏆 Novas histórias</span>
+          </div>
+        </div>
+        <div class="hero-ball">⚽</div>
+      </section>
+
+      <section class="content-grid">
+
+        <aside class="filters-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">PERSONALIZE</span>
+              <h2>Configurações</h2>
+            </div>
+            <button class="reset-btn" onclick="resetFilters()">Limpar</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="country">País</label>
+            <select id="country">
+              <option value="aleatorio">Aleatório</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="state">Estado brasileiro</label>
+            <select id="state">
+              <option value="aleatorio">Aleatório</option>
+            </select>
+            <small>Utilizado nos desafios com foco no futebol brasileiro.</small>
+          </div>
+
+          <div class="filter-group">
+            <label for="difficulty">Dificuldade</label>
+            <select id="difficulty">
+              <option value="aleatorio">Surpreenda-me</option>
+              <option value="facil">Fácil</option>
+              <option value="medio">Médio</option>
+              <option value="dificil">Difícil</option>
+              <option value="insano">Insano</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="challengeType">Tipo de desafio</label>
+            <select id="challengeType">
+              <option value="aleatorio">Qualquer tipo</option>
+              <option value="reconstrucao">Reconstrução</option>
+              <option value="conquista">Conquista de títulos</option>
+              <option value="jovens">Apenas jovens</option>
+              <option value="defensivo">Desafio defensivo</option>
+              <option value="ofensivo">Desafio ofensivo</option>
+              <option value="tatico">Desafio tático</option>
+              <option value="estado">Rei de um estado</option>
+              <option value="cor">As cores da glória</option>
+              <option value="combinado">Desafio combinado</option>
+            </select>
+          </div>
+
+          <div class="filter-divider"></div>
+
+          <div class="filter-group">
+            <label for="formation">Formação obrigatória</label>
+            <select id="formation">
+              <option value="aleatorio">Aleatória</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="mentality">Mentalidade</label>
+            <select id="mentality">
+              <option value="aleatorio">Aleatória</option>
+              <option value="atacante">Atacante</option>
+              <option value="neutra">Neutra</option>
+              <option value="defensiva">Defensiva</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="pressure">Pressão</label>
+            <select id="pressure">
+              <option value="aleatorio">Aleatória</option>
+              <option value="alta">Alta</option>
+              <option value="normal">Normal</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="rulesCount">Quantidade de regras especiais</label>
+            <select id="rulesCount">
+              <option value="1">1 regra</option>
+              <option value="2" selected>2 regras</option>
+              <option value="3">3 regras</option>
+            </select>
+          </div>
+
+          <div class="bux-option">
+            <div>
+              <strong>Permitir desafios com Bux</strong>
+              <small>Permite desafios que podem envolver clubes pagos. Não significa que você precise gastar Bux.</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="allowBux">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button class="generate-btn" onclick="generateChallenge()">
+            <span>✦</span> GERAR MEU DESAFIO
+          </button>
+          <p class="free-note">100% gratuito · Sem cadastro · Sem complicação</p>
+        </aside>
+
+        <section class="result-area">
+          <div class="result-heading">
+            <div>
+              <span class="section-kicker">SUA PRÓXIMA MISSÃO</span>
+              <h2>Desafio gerado</h2>
+            </div>
+            <span class="live-label"><span></span> GERADOR ATIVO</span>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">⚽</div>
+            <h3>Seu próximo desafio está esperando</h3>
+            <p>Configure os filtros ao lado e clique em gerar para descobrir qual será sua próxima missão no World Soccer Champs.</p>
+            <div class="empty-decoration">WSC</div>
+          </div>
+
+          <article id="challengeCard" class="challenge-card hidden">
+            <div class="challenge-top">
+              <div>
+                <span class="challenge-label">DESAFIO PERSONALIZADO</span>
+                <h2 id="challengeTitle"></h2>
+              </div>
+              <span id="difficultyBadge" class="difficulty-badge"></span>
+            </div>
+
+            <p id="challengeDescription" class="challenge-description"></p>
+
+            <div class="challenge-location" id="challengeLocation"></div>
+
+            <div class="attributes-box">
+              <div class="attributes-title">PERFIL DO ELENCO</div>
+              <div class="attributes-grid">
+                <div><span>DEFESA</span><strong id="attrDef"></strong></div>
+                <div><span>MEIO-CAMPO</span><strong id="attrMid"></strong></div>
+                <div><span>ATAQUE</span><strong id="attrAtt"></strong></div>
+              </div>
+              <p id="attributeNote"></p>
+            </div>
+
+            <div class="tactics-box">
+              <div class="tactic-item">
+                <span>FORMAÇÃO</span>
+                <strong id="formationResult"></strong>
+              </div>
+              <div class="tactic-item">
+                <span>MENTALIDADE</span>
+                <strong id="mentalityResult"></strong>
+              </div>
+              <div class="tactic-item">
+                <span>PRESSÃO</span>
+                <strong id="pressureResult"></strong>
+              </div>
+            </div>
+
+            <div class="objective-box">
+              <span class="section-kicker">🏆 OBJETIVO PRINCIPAL</span>
+              <p id="objectiveResult"></p>
+            </div>
+
+            <div class="rules-box">
+              <span class="section-kicker">📋 REGRAS ESPECIAIS</span>
+              <ul id="rulesResult"></ul>
+            </div>
+
+            <div id="buxWarning" class="bux-warning hidden">
+              ⚠️ Este desafio pode exigir a escolha de um clube que custe Bux. Confira a disponibilidade no seu jogo antes de começar.
+            </div>
+
+            <div class="challenge-actions">
+              <button class="secondary-btn" onclick="copyChallenge()">▣ Copiar</button>
+              <button class="secondary-btn" onclick="generateChallenge()">↻ Novo desafio</button>
+              <button class="accept-btn" onclick="saveChallenge()">✓ Aceitar desafio</button>
+            </div>
+          </article>
+
+          <div class="tip-box">
+            <span>💡</span>
+            <p><strong>Dica:</strong> você não precisa escolher um clube específico. O desafio define o perfil da equipe que você deverá procurar dentro do jogo.</p>
+          </div>
+        </section>
+
+      </section>
+
+      <section class="difficulty-section">
+        <div class="section-kicker">ESCOLHA SEU CAMINHO</div>
+        <h2>QUATRO NÍVEIS DE DESAFIO</h2>
+        <div class="difficulty-cards">
+          <div class="level-card easy"><span>01</span><h3>FÁCIL</h3><p>Para começar uma carreira tranquila e experimentar novas ideias.</p></div>
+          <div class="level-card medium"><span>02</span><h3>MÉDIO</h3><p>Um equilíbrio entre gestão, tática e conquistas.</p></div>
+          <div class="level-card hard"><span>03</span><h3>DIFÍCIL</h3><p>Restrições mais rígidas e objetivos que exigem planejamento.</p></div>
+          <div class="level-card insane"><span>04</span><h3>INSANO</h3><p>Para quem quer testar os próprios limites como treinador.</p></div>
+        </div>
+      </section>
+
+    </section>
+
+    <section id="careersPage" class="careers-page hidden">
+      <div class="page-title">
+        <span class="section-kicker">SEU HISTÓRICO</span>
+        <h1>MINHAS CARREIRAS</h1>
+        <p>Organize os desafios que você decidiu aceitar.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><span>TOTAL</span><strong id="statTotal">0</strong></div>
+        <div class="stat-card"><span>EM ANDAMENTO</span><strong id="statProgress">0</strong></div>
+        <div class="stat-card"><span>CONCLUÍDAS</span><strong id="statCompleted">0</strong></div>
+      </div>
+
+      <div id="careersList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">WSC <strong>CAREER GENERATOR</strong></div>
+    <p>Projeto independente feito por fãs de World Soccer Champs.</p>
+    <p>Sem cadastro · Sem custos · Seus dados ficam no seu navegador.</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
